@@ -21,16 +21,16 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      - name: Scarica il repository
-        uses: actions/checkout@v4
-        with:
-          ref: main
+      - name: Prepara i file del sito
+        run: |
+          mkdir -p public
+          curl --fail --location "https://raw.githubusercontent.com/difficilelibreria/Difficile-Libreria./main/index.html" --output public/index.html
       - name: Configura GitHub Pages
         uses: actions/configure-pages@v5
-      - name: Prepara i file del sito
+      - name: Carica il sito
         uses: actions/upload-pages-artifact@v3
         with:
-          path: "."
+          path: "public"
       - name: Pubblica
         id: deployment
         uses: actions/deploy-pages@v4
