@@ -23,6 +23,8 @@ jobs:
     steps:
       - name: Scarica il repository
         uses: actions/checkout@v4
+        with:
+          ref: main
       - name: Configura GitHub Pages
         uses: actions/configure-pages@v5
       - name: Prepara i file del sito
