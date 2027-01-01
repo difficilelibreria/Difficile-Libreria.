@@ -178,6 +178,9 @@ create policy "profiles read own or admin" on public.profiles for select to auth
 using (id = auth.uid() or public.is_admin());
 create policy "profiles update own or admin" on public.profiles for update to authenticated
 using (id = auth.uid() or public.is_admin()) with check (id = auth.uid() or public.is_admin());
+-- Prevent visitors from promoting themselves to administrator.
+revoke update on public.profiles from authenticated;
+grant update (display_name, birth_year, updated_at) on public.profiles to authenticated;
 
 create policy "published pages are public" on public.site_pages for select to anon, authenticated
 using (status = 'published' or public.is_admin());
@@ -185,8 +188,8 @@ create policy "published books are public" on public.books for select to anon, a
 using (status = 'published' or public.is_admin());
 create policy "published events are public" on public.events for select to anon, authenticated
 using (status = 'published' or public.is_admin());
-create policy "published projects are public" on public.projects for select to anon, authenticated
-using (status = 'published' or public.is_admin());
+create policy "projects are public" on public.projects for select to anon, authenticated
+using (true);
 create policy "published trainings are public" on public.trainings for select to anon, authenticated
 using (status = 'published' or public.is_admin());
 
