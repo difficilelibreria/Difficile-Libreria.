@@ -54,6 +54,28 @@ button.action,#page-site button{min-height:42px;touch-action:manipulation}
  .cards,.quick{grid-template-columns:minmax(0,1fr)}
  #page-site .panel{padding:12px}
 }
+
+/* Final mobile layout: no clipped copy or controls */
+@media(max-width:700px){
+ html,body{overflow-x:hidden!important;width:100%!important}
+ .shell,.main,.section,#page-site,.layout,#page-site .panel{width:100%!important;max-width:100%!important;min-width:0!important}
+ .main{padding:18px 12px 40px!important}
+ #page-site .top{display:flex!important;flex-direction:column!important;align-items:stretch!important;width:100%!important;gap:12px!important}
+ #page-site .top>div{width:100%!important;min-width:0!important}
+ #page-site .top .user,#page-site .panel .sub{display:block!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;overflow-wrap:anywhere!important;max-width:100%!important;line-height:1.55!important}
+ #page-site .top h1{font-size:clamp(32px,9vw,42px)!important;overflow-wrap:anywhere}
+ #page-site .top button#newPage{display:block!important;width:100%!important;max-width:100%!important;min-height:48px!important;padding:13px 16px!important;color:#fff!important;background:var(--blue)!important;font-size:13px!important;white-space:normal!important;overflow:visible!important}
+ #page-site .layout{display:flex!important;flex-direction:column!important;gap:12px!important}
+ #page-site .panel{box-sizing:border-box!important;padding:14px!important;overflow:visible!important}
+ #page-site .panel>div,#page-site .panel>div>div{max-width:100%!important;min-width:0!important}
+ #page-site label{display:block!important;width:100%!important;max-width:100%!important;white-space:normal!important}
+ #page-site input,#page-site select,#page-site textarea{box-sizing:border-box!important;width:100%!important;max-width:100%!important;min-width:0!important;font-size:16px!important}
+ #page-site #addTextBlock{display:block!important;width:100%!important;max-width:100%!important;white-space:normal!important}
+ #page-site #blocks>div{width:100%!important;max-width:100%!important;min-width:0!important}
+ #page-site #blocks>div>div:first-child{display:flex!important;flex-wrap:wrap!important;gap:8px!important;align-items:center!important}
+ #page-site #blocks button{min-height:40px!important;padding:8px 10px!important}
+ #page-site #savePage,#page-site #deletePage{width:100%!important;max-width:100%!important;min-height:46px!important}
+}
 </style></head>
 <body><div class="shell">
 <aside class="side"><div class="brand">Difficile Libreria<small>Spazio di gestione</small></div>
@@ -106,9 +128,12 @@ try{
    const wrap=document.createElement('div');wrap.style.cssText='border:1px solid var(--line);padding:10px;border-radius:4px;background:white';
    const head=document.createElement('div');head.style.cssText='display:flex;justify-content:space-between;align-items:center;margin-bottom:7px';
    const label=document.createElement('b');label.textContent='Blocco di testo '+(index+1);label.style.color='var(--blue)';
-   const remove=document.createElement('button');remove.type='button';remove.textContent='Rimuovi';remove.style.cssText='border:0;background:transparent;color:var(--wine);cursor:pointer';remove.onclick=()=>{blocks.splice(index,1);renderBlocks()};
-   const area=document.createElement('textarea');area.value=block.text||'';area.rows=5;area.style.cssText='width:100%;padding:10px;border:1px solid var(--line);border-radius:3px;font:inherit';area.placeholder='Scrivi qui il testo…';area.oninput=()=>blocks[index].text=area.value;
-   head.append(label,remove);wrap.append(head,area);root.append(wrap);
+   const controls=document.createElement('div');controls.style.cssText='display:flex;gap:5px;flex-wrap:wrap';
+   const up=document.createElement('button');up.type='button';up.textContent='Sposta su ↑';up.disabled=index===0;up.style.cssText='border:1px solid var(--line);background:white;color:var(--blue);border-radius:3px;padding:7px;cursor:pointer';up.onclick=()=>{[blocks[index-1],blocks[index]]=[blocks[index],blocks[index-1]];renderBlocks()};
+   const down=document.createElement('button');down.type='button';down.textContent='Sposta giù ↓';down.disabled=index===blocks.length-1;down.style.cssText='border:1px solid var(--line);background:white;color:var(--blue);border-radius:3px;padding:7px;cursor:pointer';down.onclick=()=>{[blocks[index+1],blocks[index]]=[blocks[index],blocks[index+1]];renderBlocks()};
+   const remove=document.createElement('button');remove.type='button';remove.textContent='Rimuovi';remove.style.cssText='border:1px solid var(--line);background:white;color:var(--wine);border-radius:3px;padding:7px;cursor:pointer';remove.onclick=()=>{blocks.splice(index,1);renderBlocks()};
+   const area=document.createElement('textarea');area.value=block.text||'';area.rows=5;area.style.cssText='width:100%;padding:10px;border:1px solid var(--line);border-radius:3px;font:inherit;box-sizing:border-box';area.placeholder='Scrivi qui il testo…';area.oninput=()=>blocks[index].text=area.value;
+   controls.append(up,down,remove);head.append(label,controls);wrap.append(head,area);root.append(wrap);
   });
   if(!blocks.length)root.innerHTML='<div class="empty">Nessun blocco. Aggiungi un blocco di testo per iniziare.</div>';
  }
