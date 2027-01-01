@@ -29,7 +29,7 @@ body{visibility:hidden}.ready body{visibility:visible}
 <header class="top"><div><div class="eyebrow">Difficile Libreria · Editor</div><h1>Pagine del sito</h1><div class="user">Crea e aggiorna i contenuti. Le modifiche vengono salvate nel database.</div></div><button class="action" id="newPage">+ Nuova pagina</button></header>
 <div class="layout" style="grid-template-columns:minmax(220px,.8fr) minmax(0,1.5fr)">
 <div class="panel"><h2>Le tue pagine</h2><p class="sub">Seleziona una pagina per modificarla.</p><div id="pageList" class="attention"><div class="empty">Caricamento pagine…</div></div></div>
-<div class="panel"><h2 id="editorHeading">Nuova pagina</h2><p class="sub">Salva come bozza mentre lavori. La pubblicazione sul sito pubblico sarà collegata nel passaggio successivo.</p>
+<div class="panel" id="pageEditor"><h2 id="editorHeading">Nuova pagina</h2><p class="sub">Salva come bozza mentre lavori. La pubblicazione sul sito pubblico sarà collegata nel passaggio successivo.</p>
 <div style="display:grid;gap:12px">
 <label>Titolo<input id="pageTitle" style="width:100%;padding:11px;border:1px solid var(--line);border-radius:3px;font:inherit" placeholder="Titolo della pagina"></label>
 <label>Indirizzo (slug)<input id="pageSlug" style="width:100%;padding:11px;border:1px solid var(--line);border-radius:3px;font:inherit" placeholder="es. chi-sono"></label>
@@ -88,7 +88,7 @@ try{
   if(error){byId('pageMessage').textContent='Errore: '+error.message;return;}
   editingPageId=data.id;blocks=Array.isArray(data.content)?data.content.map(item=>({...item})):[];byId('editorHeading').textContent='Modifica pagina';byId('pageTitle').value=data.title;byId('pageSlug').value=data.slug;byId('pageSlug').dataset.touched='1';byId('pageStatus').value=data.status;byId('pageMessage').textContent='';renderBlocks();
  }
- byId('newPage').onclick=resetEditor;
+ byId('newPage').onclick=()=>{resetEditor();byId('pageEditor').scrollIntoView({behavior:'smooth',block:'start'});setTimeout(()=>byId('pageTitle').focus(),350)};
  byId('addTextBlock').onclick=()=>{blocks.push({type:'text',text:''});renderBlocks()};
  byId('pageTitle').addEventListener('input',()=>{if(!byId('pageSlug').dataset.touched)byId('pageSlug').value=slugify(byId('pageTitle').value)});
  byId('pageSlug').addEventListener('input',()=>{byId('pageSlug').dataset.touched='1'});
