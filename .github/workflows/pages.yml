@@ -23,8 +23,10 @@ jobs:
     steps:
       - name: Prepara i file del sito
         run: |
-          mkdir -p public/assets
+          mkdir -p public/admin public/assets
           curl --fail --location "https://raw.githubusercontent.com/difficilelibreria/Difficile-Libreria./main/index.html" --output public/index.html
+          curl --fail --location "https://raw.githubusercontent.com/difficilelibreria/Difficile-Libreria./main/admin/index.html" --output public/admin/index.html
+          curl --fail --location "https://raw.githubusercontent.com/difficilelibreria/Difficile-Libreria./main/admin/dashboard.html" --output public/admin/dashboard.html
           curl --fail --location "https://raw.githubusercontent.com/difficilelibreria/Difficile-Libreria./main/assets/logo-difficile.png" --output public/assets/logo-difficile.png
       - name: Configura GitHub Pages
         uses: actions/configure-pages@v5
