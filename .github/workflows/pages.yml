@@ -23,8 +23,9 @@ jobs:
     steps:
       - name: Prepara i file del sito
         run: |
-          mkdir -p public
+          mkdir -p public/assets
           curl --fail --location "https://raw.githubusercontent.com/difficilelibreria/Difficile-Libreria./main/index.html" --output public/index.html
+          curl --fail --location "https://raw.githubusercontent.com/difficilelibreria/Difficile-Libreria./main/assets/logo-difficile.webp" --output public/assets/logo-difficile.webp
       - name: Configura GitHub Pages
         uses: actions/configure-pages@v5
       - name: Carica il sito
