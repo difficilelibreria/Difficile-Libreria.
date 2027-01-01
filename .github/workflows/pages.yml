@@ -25,7 +25,7 @@ jobs:
         run: |
           mkdir -p public/assets
           curl --fail --location "https://raw.githubusercontent.com/difficilelibreria/Difficile-Libreria./main/index.html" --output public/index.html
-          curl --fail --location "https://raw.githubusercontent.com/difficilelibreria/Difficile-Libreria./main/assets/logo-difficile.webp" --output public/assets/logo-difficile.webp
+          curl --fail --location "https://raw.githubusercontent.com/difficilelibreria/Difficile-Libreria./main/assets/logo-difficile.png" --output public/assets/logo-difficile.png
       - name: Configura GitHub Pages
         uses: actions/configure-pages@v5
       - name: Carica il sito
