@@ -45,7 +45,7 @@ try{
  document.querySelector('#logout').addEventListener('click',async()=>{await supabase.auth.signOut();redirect()});
  async function count(table,filter){
   const q0=supabase.from(table).select('id',{count:'exact',head:true});
-  const q=filter?q0.eq(filter[0],filter[1]):q0;
+  const q=filter?(filter[1]===null?q0.is(filter[0],null):q0.eq(filter[0],filter[1])):q0;
   const {count,error}=await q;
   if(error){console.error('Errore conteggio '+table,error);return '—';}
   return count??0;
