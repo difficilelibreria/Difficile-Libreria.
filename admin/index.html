@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Accesso riservato — Difficile Libreria</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#f4efe9;--paper:#fffdfa;--blue:#033d63;--wine:#6b2138;--ink:#252a2d;--muted:#6b6b68;--line:#ded6cd}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:var(--cream);color:var(--ink);font:15px/1.55 'DM Sans',Arial,sans-serif;display:grid;place-items:center;padding:22px}.card{width:min(100%,440px);background:var(--paper);border:1px solid var(--line);padding:36px;border-radius:8px;box-shadow:0 12px 40px #252a2d0b}.mark{font:600 34px/1 'Cormorant Garamond',Georgia,serif;color:var(--blue)}.eyebrow{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--wine);font-weight:600;margin-top:8px}h1{font:600 36px/1.05 'Cormorant Garamond',Georgia,serif;color:var(--blue);margin:30px 0 8px}p{color:var(--muted);font-size:13px;margin:0 0 22px}label{display:block;font-size:12px;margin:14px 0 6px}input{width:100%;padding:12px;border:1px solid var(--line);border-radius:4px;background:white;font:inherit}button{width:100%;margin-top:22px;padding:13px;border:0;border-radius:4px;background:var(--blue);color:white;font:600 12px 'DM Sans',sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}button:disabled{opacity:.55;cursor:wait}.msg{margin-top:16px;padding:12px;background:#f1e8e4;color:#5d4449;border-left:3px solid var(--wine);font-size:12px;display:none}.foot{margin-top:24px;padding-top:16px;border-top:1px solid var(--line);font-size:11px;color:var(--muted)}
+</style>
+</head>
+<body><main class="card">
+<div class="mark">Difficile Libreria</div><div class="eyebrow">Area riservata</div>
+<h1>Accedi al tuo spazio.</h1><p>Questa pagina è riservata all'amministrazione della libreria.</p>
+<form id="login">
+<label for="email">Indirizzo email</label><input id="email" type="email" autocomplete="username" required>
+<label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required>
+<button id="submit" type="submit">Accedi</button>
+</form><div class="msg" id="message" role="status"></div>
+<div class="foot">Accesso consentito esclusivamente all'account amministratore autorizzato.</div>
+</main>
+<script type="module">
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+const SUPABASE_URL = 'https://iqomxfgksuzsgqioaikj.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_ThSwkDKTpMu4nQqxKniXxQ_PK5kdkEV';
+const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+const form=document.querySelector('#login'),button=document.querySelector('#submit'),message=document.querySelector('#message');
+function say(text){message.textContent=text;message.style.display='block'}
+form.addEventListener('submit',async e=>{
+ e.preventDefault();button.disabled=true;button.textContent='Verifica…';message.style.display='none';
+ try{
+  const {data,error}=await supabase.auth.signInWithPassword({email:document.querySelector('#email').value.trim(),password:document.querySelector('#password').value});
+  if(error) throw error;
+  const {data:profile,error:profileError}=await supabase.from('profiles').select('display_name,role').eq('id',data.user.id).single();
+  if(profileError||profile?.role!=='admin'){
+   await supabase.auth.signOut();
+   throw new Error('Questo account non è ancora abilitato come amministratore.');
+  }
+  location.href='./dashboard.html';
+ }catch(err){say(err.message||'Accesso non riuscito. Riprova.');button.disabled=false;button.textContent='Accedi'}
+});
+</script></body></html>
