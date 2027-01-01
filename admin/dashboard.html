@@ -95,7 +95,7 @@ button.action,#page-site button{min-height:42px;touch-action:manipulation}
 }
 
 /* Mobile navigation and brand fixes — Jan 2027 */
-.brand-logo{color:var(--blue);font-family:'Cormorant Garamond',serif}
+.brand-logo{display:block;width:100%;height:auto!important;max-height:none!important;object-fit:contain;object-position:center}
 @media(max-width:900px){
   .side{width:100%;min-width:0}
   .brand{width:100%;min-width:0}
@@ -118,10 +118,10 @@ button.action,#page-site button{min-height:42px;touch-action:manipulation}
   .metric{padding:11px!important}
 }
 
-.brand-wordmark{display:block;width:100%;color:var(--blue);font:600 clamp(25px,5vw,39px)/1 'Cormorant Garamond',Georgia,serif;letter-spacing:-.025em;white-space:nowrap;text-align:center;padding:4px 2px}
+.brand-logo{display:block;width:100%;height:auto!important;max-height:none!important;object-fit:contain;object-position:center}
 </style></head>
 <body><div class="shell">
-<aside class="side"><div class="brand"><span class="brand-logo-frame"><span class="brand-wordmark">Difficile Libreria</span></span><small>Spazio di gestione</small></div>
+<aside class="side"><div class="brand"><span class="brand-logo-frame"><img class="brand-logo" src="../assets/logo-difficile.png" alt="Difficile Libreria"></span><small>Spazio di gestione</small></div>
 <nav class="nav" id="nav">
 <button class="active" data-page="home">Panoramica</button><div class="group">Contenuti</div>
 <button data-page="site">Pagine del sito</button><button data-page="books">Libri e questionario</button><button data-page="events">Incontri</button><button data-page="projects">Progetti</button><button data-page="training">Formazione</button><button data-page="therapy">Libroterapia</button>
