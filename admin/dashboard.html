@@ -7,6 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
+body{visibility:hidden}.ready body{visibility:visible}
 :root{--cream:#f4efe9;--paper:#fffdfa;--blue:#033d63;--wine:#6b2138;--ink:#252a2d;--muted:#77736e;--line:#e4ddd5;--soft:#f1e8e4}*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:14px/1.5 'DM Sans',sans-serif}.shell{min-height:100vh;display:grid;grid-template-columns:245px 1fr}.side{background:var(--blue);color:white;padding:28px 18px;display:flex;flex-direction:column}.brand{font:600 27px/1 'Cormorant Garamond',serif;padding:0 12px 30px;border-bottom:1px solid #ffffff35}.brand small{display:block;font:600 9px 'DM Sans';letter-spacing:.2em;text-transform:uppercase;margin-top:8px;color:#d9c4c9}.nav{display:grid;gap:5px;margin-top:24px}.nav button{background:transparent;color:#e5edf1;border:0;text-align:left;padding:11px 12px;border-radius:4px;font:500 13px 'DM Sans';cursor:pointer}.nav button.active,.nav button:hover{background:#ffffff19;color:white}.nav .group{font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:#b9cbd5;padding:17px 12px 5px}.sidefoot{margin-top:auto;padding:20px 12px 0;border-top:1px solid #ffffff35;font-size:11px;color:#d9e3e8}.main{min-width:0;padding:34px clamp(18px,4vw,56px)}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:32px}.eyebrow{color:var(--wine);font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}.top h1{font:600 clamp(30px,4vw,43px)/1.05 'Cormorant Garamond',serif;color:var(--blue);margin:7px 0}.user{font-size:12px;color:var(--muted)}button.action{border:1px solid var(--blue);background:var(--blue);color:white;border-radius:3px;padding:11px 15px;font:600 11px 'DM Sans';letter-spacing:.06em;text-transform:uppercase;cursor:pointer}.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.metric,.panel{background:var(--paper);border:1px solid var(--line);border-radius:5px;padding:19px}.metric span{display:block;color:var(--muted);font-size:11px}.metric strong{display:block;color:var(--blue);font:600 34px 'Cormorant Garamond';margin-top:5px}.metric em{font-style:normal;color:var(--wine);font-size:10px}.layout{display:grid;grid-template-columns:1.35fr 1fr;gap:15px;margin-top:18px}.panel h2{font:600 25px 'Cormorant Garamond';color:var(--blue);margin:0 0 5px}.sub{color:var(--muted);font-size:11px;margin:0 0 17px}.attention{display:grid;gap:0}.item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-top:1px solid var(--line)}.item b{font-size:12px;font-weight:600}.item small{display:block;color:var(--muted);font-size:10px}.pill{border-radius:20px;background:var(--soft);color:var(--wine);font-size:10px;padding:4px 9px;white-space:nowrap}.quick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.quick button{background:white;border:1px solid var(--line);border-radius:4px;text-align:left;padding:13px;cursor:pointer;color:var(--blue);font:600 12px 'DM Sans'}.quick button:hover{border-color:var(--wine)}.quick small{display:block;color:var(--muted);font-weight:400;font-size:10px;margin-top:3px}.section{display:none}.section.active{display:block}.empty{padding:30px 12px;text-align:center;color:var(--muted);font-size:12px;border:1px dashed var(--line);border-radius:4px}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}.toolbar input{flex:1;min-width:180px;padding:10px;border:1px solid var(--line);background:white;border-radius:3px;font:inherit}.logout{background:transparent;border:1px solid #ffffff70;color:white;padding:8px 11px;border-radius:3px;cursor:pointer;font:11px 'DM Sans'}@media(max-width:900px){.shell{grid-template-columns:1fr}.side{padding:13px 15px}.brand{padding:5px 8px 13px}.nav{display:flex;overflow:auto;margin-top:10px}.nav .group{display:none}.nav button{white-space:nowrap;padding:9px}.sidefoot{display:none}.main{padding:22px 15px}.cards{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}}@media(max-width:420px){.top{align-items:flex-start;flex-direction:column}.cards{gap:8px}.metric{padding:13px}.metric strong{font-size:29px}}
 </style></head>
 <body><div class="shell">
@@ -29,17 +30,36 @@
 <script type="module">
 import {createClient} from 'https://esm.sh/@supabase/supabase-js@2';
 const supabase=createClient('https://iqomxfgksuzsgqioaikj.supabase.co','sb_publishable_ThSwkDKTpMu4nQqxKniXxQ_PK5kdkEV');
-const {data:{session}}=await supabase.auth.getSession();
-if(!session){location.replace('./index.html');}
-else{document.querySelector('#signedEmail').textContent=session.user.email||'Account amministratore';}
-const {data:profile}=await supabase.from('profiles').select('role').eq('id',session?.user?.id||'').maybeSingle();
-if(profile?.role!=='admin'){await supabase.auth.signOut();location.replace('./index.html');}
-const pages=[...document.querySelectorAll('[data-page]')];
-function show(key){document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id==='page-'+key));pages.forEach(x=>x.classList.toggle('active',x.dataset.page===key));}
-pages.forEach(x=>x.addEventListener('click',()=>show(x.dataset.page)));
-document.querySelectorAll('[data-go]').forEach(x=>x.addEventListener('click',()=>show(x.dataset.go)));
-document.querySelector('#logout').addEventListener('click',async()=>{await supabase.auth.signOut();location.replace('./index.html')});
-async function count(table,filter){let q=supabase.from(table).select('id',{count:'exact',head:true});if(filter)q=q.eq(filter[0],filter[1]);const {count,error}=await q;return error?'—':count??0}
-const [requests,regs,comments,news]=await Promise.all([count('reading_requests',['status','new']),count('event_registrations',['status','pending']),count('comments',['is_hidden',false]),count('newsletter_subscribers',['list_type','general'])]);
-document.querySelector('#nRequests').textContent=requests;document.querySelector('#nRegistrations').textContent=regs;document.querySelector('#nComments').textContent=comments;document.querySelector('#nNewsletter').textContent=news;
+const redirect=()=>location.replace('./index.html');
+try{
+ const {data:{session},error:sessionError}=await supabase.auth.getSession();
+ if(sessionError||!session){redirect();throw new Error('Sessione non valida');}
+ const {data:profile,error:profileError}=await supabase.from('profiles').select('role,display_name').eq('id',session.user.id).single();
+ if(profileError||profile?.role!=='admin'){await supabase.auth.signOut();redirect();throw new Error('Permessi amministratore mancanti');}
+ document.querySelector('#signedEmail').textContent=session.user.email||profile.display_name||'Amministratrice';
+ document.documentElement.classList.add('ready');
+ const pages=[...document.querySelectorAll('[data-page]')];
+ function show(key){document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id==='page-'+key));pages.forEach(x=>x.classList.toggle('active',x.dataset.page===key));}
+ pages.forEach(x=>x.addEventListener('click',()=>show(x.dataset.page)));
+ document.querySelectorAll('[data-go]').forEach(x=>x.addEventListener('click',()=>show(x.dataset.go)));
+ document.querySelector('#logout').addEventListener('click',async()=>{await supabase.auth.signOut();redirect()});
+ async function count(table,filter){
+  const q0=supabase.from(table).select('id',{count:'exact',head:true});
+  const q=filter?q0.eq(filter[0],filter[1]):q0;
+  const {count,error}=await q;
+  if(error){console.error('Errore conteggio '+table,error);return '—';}
+  return count??0;
+ }
+ const [requests,regs,comments,reports,news]=await Promise.all([
+  count('reading_requests',['status','new']),
+  count('event_registrations',['status','pending']),
+  count('comments',['is_hidden',false]),
+  count('comment_reports',['resolved_at',null]),
+  count('newsletter_subscribers',['list_type','general'])
+ ]);
+ document.querySelector('#nRequests').textContent=requests;
+ document.querySelector('#nRegistrations').textContent=regs;
+ document.querySelector('#nComments').textContent=reports==='—'?comments:(Number(comments)+Number(reports));
+ document.querySelector('#nNewsletter').textContent=news;
+}catch(err){console.error(err);if(!document.documentElement.classList.contains('ready'))document.body.textContent='Accesso non disponibile. Torna alla pagina di login.';}
 </script></body></html>
