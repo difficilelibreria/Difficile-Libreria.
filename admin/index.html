@@ -37,8 +37,7 @@ form.addEventListener('submit',async e=>{
    await supabase.auth.signOut();
    throw new Error('Questo account non è ancora abilitato come amministratore.');
   }
-  say('Accesso verificato. L’area gestionale completa è in preparazione.');
-  button.textContent='Accesso verificato';
+  location.href='./dashboard.html';
  }catch(err){say(err.message||'Accesso non riuscito. Riprova.');button.disabled=false;button.textContent='Accedi'}
 });
 </script></body></html>
