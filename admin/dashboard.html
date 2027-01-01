@@ -76,9 +76,26 @@ button.action,#page-site button{min-height:42px;touch-action:manipulation}
  #page-site #blocks button{min-height:40px!important;padding:8px 10px!important}
  #page-site #savePage,#page-site #deletePage{width:100%!important;max-width:100%!important;min-height:46px!important}
 }
+
+/* Brand identity: original horizontal logo also in the management area */
+.brand{display:flex;flex-direction:column;align-items:flex-start;gap:9px}
+.brand-logo-frame{display:flex;align-items:center;width:100%;max-width:215px;padding:7px 8px;background:var(--cream);border-radius:3px}
+.brand-logo{display:block;width:100%;height:auto;max-height:54px;object-fit:contain}
+.brand small{margin-top:0!important;padding-left:3px}
+@media(max-width:900px){
+ .brand{width:100%;flex-direction:row;align-items:center;gap:12px;padding:2px 3px 11px!important}
+ .brand-logo-frame{width:min(245px,62vw);max-width:245px;flex:0 1 auto;padding:6px 7px}
+ .brand-logo{max-height:56px}
+ .brand small{font-size:9px;white-space:normal;line-height:1.35}
+}
+@media(max-width:420px){
+ .brand{gap:9px}
+ .brand-logo-frame{width:min(220px,62vw)}
+ .brand-logo{max-height:48px}
+}
 </style></head>
 <body><div class="shell">
-<aside class="side"><div class="brand">Difficile Libreria<small>Spazio di gestione</small></div>
+<aside class="side"><div class="brand"><span class="brand-logo-frame"><img class="brand-logo" src="../assets/logo-difficile.png" alt="Difficile Libreria"></span><small>Spazio di gestione</small></div>
 <nav class="nav" id="nav">
 <button class="active" data-page="home">Panoramica</button><div class="group">Contenuti</div>
 <button data-page="site">Pagine del sito</button><button data-page="books">Libri e questionario</button><button data-page="events">Incontri</button><button data-page="projects">Progetti</button><button data-page="training">Formazione</button><button data-page="therapy">Libroterapia</button>
