@@ -66,6 +66,7 @@ with check (public.is_admin());
 create policy "admin manages media" on public.media_assets for all to authenticated
 using (public.is_admin()) with check (public.is_admin());
 
+drop policy if exists "authors can edit own comments or admin" on public.comments;
 create policy "admin hides and moderates comments" on public.comments for update to authenticated
 using (public.is_admin()) with check (public.is_admin());
 create policy "authors delete own comments" on public.comments for delete to authenticated
