@@ -182,11 +182,11 @@ try{
  if(profileError||profile?.role!=='admin'){await supabase.auth.signOut();redirect();throw new Error('Permessi amministratore mancanti');}
  document.querySelector('#signedEmail').textContent=session.user.email||profile.display_name||'Amministratrice';
  document.documentElement.classList.add('ready');
+ const byId=id=>document.getElementById(id);
  const pages=[...document.querySelectorAll('[data-page]')];
  const mobileMenuToggle=byId('mobileMenuToggle');
  mobileMenuToggle?.addEventListener('click',()=>{const open=byId('nav').closest('.side').classList.toggle('menu-open');mobileMenuToggle.setAttribute('aria-expanded',String(open));mobileMenuToggle.querySelector('.mobile-menu-label').textContent=open?'Chiudi':'Menu';});
  let editingPageId=null, blocks=[];
- const byId=id=>document.getElementById(id);
  const slugify=value=>value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
  function renderBlocks(){
   const root=byId('blocks');root.innerHTML='';
